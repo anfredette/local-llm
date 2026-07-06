@@ -27,6 +27,10 @@ services:
       - SEARXNG_QUERY_URL=http://searxng:8080/search?q=<query>
       - RAG_WEB_SEARCH_RESULT_COUNT=5
       - RAG_WEB_SEARCH_CONCURRENT_REQUESTS=1
+      # Privacy: disable all telemetry
+      - ANONYMIZED_TELEMETRY=false
+      - DO_NOT_TRACK=true
+      - SCARF_NO_ANALYTICS=true
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

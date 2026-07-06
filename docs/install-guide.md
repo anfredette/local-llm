@@ -212,13 +212,14 @@ These steps are done in the Open WebUI browser interface at `http://localhost:30
 3. **Important:** The first account created automatically becomes the admin
 4. This is local-only — your credentials are stored on your machine, never sent anywhere
 
-### Disable Community Sharing
+### Privacy Settings
 
 1. **Admin Panel → Settings → General**
-2. Toggle **Enable Community Sharing** to **OFF**
-3. Click **Save**
+2. Toggle **Enable Community Sharing** to **OFF** — prevents publishing chats to openwebui.com
+3. Toggle **Enable New Sign Ups** to **OFF** — prevents anyone on your network from creating an account (do this after creating your own account)
+4. Click **Save**
 
-This prevents chats from being published to the external Open WebUI community website (openwebui.com). Local chat sharing between accounts on your instance still works.
+Telemetry is already disabled via environment variables in `docker-compose.yml` (`ANONYMIZED_TELEMETRY=false`, `DO_NOT_TRACK=true`, `SCARF_NO_ANALYTICS=true`).
 
 ### Set the Default Model
 
