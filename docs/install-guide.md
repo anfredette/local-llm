@@ -136,19 +136,17 @@ curl -s http://localhost:11434/api/embed -d '{
 
 ### Step 3: Configure SearXNG
 
-The SearXNG configuration is provided in `docker/searxng/settings.yml`. Before first use, generate a unique secret key:
+A template is provided at `docker/searxng/settings.yml.template`. Generate the actual `settings.yml` with a unique secret key:
 
 ```bash
-# macOS:
+# macOS or Linux:
 SECRET_KEY=$(openssl rand -hex 32)
-sed -i '' "s/CHANGE_ME_TO_A_RANDOM_STRING/$SECRET_KEY/" docker/searxng/settings.yml
-
-# Linux:
-SECRET_KEY=$(openssl rand -hex 32)
-sed -i "s/CHANGE_ME_TO_A_RANDOM_STRING/$SECRET_KEY/" docker/searxng/settings.yml
+sed "s/CHANGE_ME_TO_A_RANDOM_STRING/$SECRET_KEY/" docker/searxng/settings.yml.template > docker/searxng/settings.yml
 ```
 
-**Critical configuration in `docker/searxng/settings.yml`:**
+The generated `settings.yml` is gitignored (it contains your secret key). Only the template is tracked.
+
+**Critical configuration in the template:**
 
 ```yaml
 search:
@@ -157,7 +155,7 @@ search:
     - json    # ← REQUIRED — without this, Open WebUI gets 403 errors
 ```
 
-The `json` format must be enabled for Open WebUI to query SearXNG. This is already set in the provided config file.
+The `json` format must be enabled for Open WebUI to query SearXNG. This is already set in the template.
 
 ### Step 4: Start the Docker Stack
 

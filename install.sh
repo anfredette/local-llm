@@ -3,6 +3,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 COMPOSE_FILE="$SCRIPT_DIR/docker/docker-compose.yml"
+SEARXNG_TEMPLATE="$SCRIPT_DIR/docker/searxng/settings.yml.template"
 SEARXNG_SETTINGS="$SCRIPT_DIR/docker/searxng/settings.yml"
 
 GREEN='\033[0;32m'
@@ -130,16 +131,20 @@ echo ""
 
 echo "Step 4: Configuring SearXNG..."
 
-if grep -q "CHANGE_ME_TO_A_RANDOM_STRING" "$SEARXNG_SETTINGS" 2>/dev/null; then
+if [ -f "$SEARXNG_SETTINGS" ] && ! grep -q "CHANGE_ME_TO_A_RANDOM_STRING" "$SEARXNG_SETTINGS"; then
+    ok "SearXNG settings.yml already exists with a secret key"
+else
+    if [ ! -f "$SEARXNG_TEMPLATE" ]; then
+        fail "Template not found: $SEARXNG_TEMPLATE"
+        exit 1
+    fi
     SECRET_KEY=$(openssl rand -hex 32)
     if [[ "$OSTYPE" == "darwin"* ]]; then
-        sed -i '' "s/CHANGE_ME_TO_A_RANDOM_STRING/$SECRET_KEY/" "$SEARXNG_SETTINGS"
+        sed "s/CHANGE_ME_TO_A_RANDOM_STRING/$SECRET_KEY/" "$SEARXNG_TEMPLATE" > "$SEARXNG_SETTINGS"
     else
-        sed -i "s/CHANGE_ME_TO_A_RANDOM_STRING/$SECRET_KEY/" "$SEARXNG_SETTINGS"
+        sed "s/CHANGE_ME_TO_A_RANDOM_STRING/$SECRET_KEY/" "$SEARXNG_TEMPLATE" > "$SEARXNG_SETTINGS"
     fi
-    ok "Generated SearXNG secret key"
-else
-    ok "SearXNG secret key already configured"
+    ok "Generated settings.yml from template with new secret key"
 fi
 
 echo ""

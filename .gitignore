@@ -6,3 +6,6 @@
 
 # Docker volumes (managed by Docker, not git)
 docker/searxng/uwsgi.ini
+
+# Generated config with secrets (use settings.yml.template instead)
+docker/searxng/settings.yml
