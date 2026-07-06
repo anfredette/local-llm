@@ -26,6 +26,7 @@ Docker containers are managed by `docker/docker-compose.yml`. Open WebUI connect
 ## File Structure
 
 ```
+├── README.md                     # Installation guide, usage, and troubleshooting
 ├── install.sh                    # Automated installer
 ├── start.sh                      # Start the stack
 ├── stop.sh                       # Stop the stack
@@ -37,7 +38,6 @@ Docker containers are managed by `docker/docker-compose.yml`. Open WebUI connect
 │       ├── settings.yml          # Generated from template (gitignored)
 │       └── limiter.toml          # Rate limiter disabled for private use
 └── docs/
-    ├── install-guide.md          # Comprehensive installation and usage guide
     └── superpowers/
         ├── specs/                # Design documents
         └── plans/                # Implementation plans
