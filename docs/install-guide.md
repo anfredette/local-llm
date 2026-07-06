@@ -212,6 +212,14 @@ These steps are done in the Open WebUI browser interface at `http://localhost:30
 3. **Important:** The first account created automatically becomes the admin
 4. This is local-only — your credentials are stored on your machine, never sent anywhere
 
+### Disable Community Sharing
+
+1. **Admin Panel → Settings → General**
+2. Toggle **Enable Community Sharing** to **OFF**
+3. Click **Save**
+
+This prevents chats from being published to the external Open WebUI community website (openwebui.com). Local chat sharing between accounts on your instance still works.
+
 ### Set the Default Model
 
 1. Start a new chat
