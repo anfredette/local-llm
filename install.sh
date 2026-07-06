@@ -104,16 +104,17 @@ echo ""
 
 echo "Step 3: Pulling models..."
 
-# Primary chat model
-if ollama list 2>/dev/null | grep -q "qwen3.6:35b-a3b-q8_0"; then
-    ok "Qwen 3.6 35B-A3B Q8 is already downloaded"
+# Primary chat model (Q4 default — good balance of quality and memory)
+# For higher quality, manually pull qwen3.6:35b-a3b-q6_K (~28GB) or qwen3.6:35b-a3b-q8_0 (~39GB)
+if ollama list 2>/dev/null | grep -q "qwen3.6:35b-a3b"; then
+    ok "Qwen 3.6 35B-A3B is already downloaded"
 else
-    warn "Pulling Qwen 3.6 35B-A3B Q8 (~39GB) — this will take a while..."
+    warn "Pulling Qwen 3.6 35B-A3B Q4 (~24GB) — this will take a while..."
     echo "    You can monitor progress below:"
     echo ""
-    ollama pull qwen3.6:35b-a3b-q8_0
+    ollama pull qwen3.6:35b-a3b
     echo ""
-    ok "Qwen 3.6 35B-A3B Q8 downloaded"
+    ok "Qwen 3.6 35B-A3B Q4 downloaded"
 fi
 
 # Embedding model

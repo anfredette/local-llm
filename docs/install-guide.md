@@ -24,22 +24,22 @@ Open WebUI (Docker)
 | Requirement | Minimum | Recommended |
 |---|---|---|
 | macOS | Apple Silicon (M1+) | M4 Pro / M5 Max |
-| RAM | 32GB (use Q4 quantization) | 48GB+ (use Q8 quantization) |
-| Disk | ~50GB free | ~60GB free |
+| RAM | 32GB+ | 48GB+ |
+| Disk | ~35GB free | ~50GB free |
 | Docker Desktop | Installed and running | Latest version |
 | Homebrew | Installed | Latest version |
 
-### Memory Budget (48GB Mac with Q8)
+### Memory Budget (48GB Mac with Q4 default)
 
 | Component | Memory |
 |---|---|
-| Qwen 3.6-35B-A3B Q8 | ~37GB |
+| Qwen 3.6-35B-A3B Q4 | ~20GB |
 | nomic-embed-text | ~0.3GB |
 | Open WebUI + SearXNG | ~1-2GB |
 | macOS + other apps | ~5-8GB |
-| **Total** | ~43-47GB |
+| **Total** | ~26-30GB |
 
-If you have 32GB, use Q4 quantization (~20GB) instead of Q8 (~37GB). See the model variants table below.
+Q4 is the default — it leaves plenty of headroom for other apps. If you want higher quality and have the memory to spare, see the model variants table below for Q6_K and Q8 options.
 
 ---
 
@@ -54,7 +54,7 @@ The fastest way to get everything running:
 This script:
 1. Checks that Homebrew, Docker, and Docker Compose are installed
 2. Installs Ollama via Homebrew if not present
-3. Pulls Qwen 3.6-35B-A3B Q8 (~39GB) and nomic-embed-text (~274MB)
+3. Pulls Qwen 3.6-35B-A3B Q4 (~24GB) and nomic-embed-text (~274MB)
 4. Generates a unique SearXNG secret key
 5. Starts the Docker containers (Open WebUI + SearXNG)
 6. Verifies connectivity between all components
@@ -88,21 +88,23 @@ sudo systemctl start ollama
 
 ### Step 2: Pull Models
 
-**Primary chat model** (pick one based on your RAM):
+**Primary chat model:**
+
+```bash
+ollama pull qwen3.6:35b-a3b
+```
+
+This pulls the Q4 quantization (~24GB), which is the recommended default. It leaves plenty of memory headroom for Docker, macOS, and other apps.
+
+**Higher quality variants** (optional — pull only if you have the RAM to spare):
 
 | Variant | Tag | Size | RAM Needed | Quality |
 |---|---|---|---|---|
-| Q8 (recommended for 48GB) | `qwen3.6:35b-a3b-q8_0` | ~39GB | 48GB+ | Best |
-| Q6_K | `qwen3.6:35b-a3b-q6_K` | ~28GB | 36GB+ | Very good |
-| Q4 (default) | `qwen3.6:35b-a3b` | ~24GB | 32GB+ | Good |
+| **Q4 (default)** | `qwen3.6:35b-a3b` | ~24GB | 32GB+ | Good |
+| Q6_K | `qwen3.6:35b-a3b-q6_K` | ~28GB | 40GB+ | Very good |
+| Q8 | `qwen3.6:35b-a3b-q8_0` | ~39GB | 52GB+ | Best |
 
-```bash
-# For 48GB Macs (recommended):
-ollama pull qwen3.6:35b-a3b-q8_0
-
-# For 32-36GB Macs:
-ollama pull qwen3.6:35b-a3b
-```
+Q8 needs more than 48GB in practice — the model alone is ~37GB but macOS, Docker, and KV cache push total memory pressure above 48GB, causing swap and slowdowns. Q6_K is a reasonable upgrade on 48GB if you close other apps.
 
 **Embedding model** (required for document RAG):
 
@@ -119,7 +121,7 @@ ollama list
 **Smoke test the chat model:**
 
 ```bash
-ollama run qwen3.6:35b-a3b-q8_0 "What is 2+2? Reply with just the number."
+ollama run qwen3.6:35b-a3b "What is 2+2? Reply with just the number."
 # Expected: 4
 # Exit with /bye
 ```
@@ -225,7 +227,7 @@ Telemetry is already disabled via environment variables in `docker-compose.yml` 
 
 1. Start a new chat
 2. Click the model dropdown at the top
-3. Select `qwen3.6:35b-a3b-q8_0`
+3. Select `qwen3.6:35b-a3b`
 4. Send a test message to verify it works (first load may take 10-30 seconds)
 
 ### Configure the Embedding Model for RAG
@@ -262,7 +264,7 @@ You can create specialized model presets with custom system prompts.
 **Email Assistant:**
 1. Go to **Workspace → Models → + New Model**
 2. Name: `Email Assistant`
-3. Base Model: `qwen3.6:35b-a3b-q8_0`
+3. Base Model: `qwen3.6:35b-a3b`
 4. System Prompt:
    ```
    You are an email writing and editing assistant. When the user provides a
@@ -388,8 +390,8 @@ The `docker-compose.yml` includes `extra_hosts: host.docker.internal:host-gatewa
 ### Memory pressure / model loading slowly
 
 - Check memory: `./status.sh` or Activity Monitor → Memory tab
-- Drop to a smaller quantization: `ollama pull qwen3.6:35b-a3b-q6_K` (saves ~9GB)
-- Both Q8 and Q6_K can coexist — select the smaller one in Open WebUI's model dropdown
+- If you upgraded to Q6_K or Q8, drop back to Q4: select `qwen3.6:35b-a3b` in Open WebUI's model dropdown
+- All quantization variants can coexist on disk — only the selected model is loaded into memory
 - Close memory-intensive apps when using the full stack
 - Ollama automatically unloads models after 5 minutes of inactivity
 
@@ -442,7 +444,7 @@ Test local models as coding assistants — side-by-side comparison with Claude:
 | Tool | Setup |
 |---|---|
 | **Cline** (VS Code) | API Provider: "OpenAI Compatible", Base URL: `http://localhost:11434/v1` |
-| **Aider** (terminal) | `aider --model ollama/qwen3.6:35b-a3b-q8_0` |
+| **Aider** (terminal) | `aider --model ollama/qwen3.6:35b-a3b` |
 | **Claude Code** | `ANTHROPIC_BASE_URL=http://localhost:8000 ANTHROPIC_API_KEY=anything claude` (requires oMLX) |
 
 ### Phase 4: Custom Code (if needed)

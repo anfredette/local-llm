@@ -53,5 +53,5 @@ Docker containers are managed by `docker/docker-compose.yml`. Open WebUI connect
 - SearXNG `settings.yml` is generated from `settings.yml.template` by `install.sh` — only the template is tracked in git
 - The template must have `json` in `search.formats` or Open WebUI gets 403 errors
 - Open WebUI stores data in a Docker volume (`open-webui-data`)
-- Ollama model memory: Q8 ~37GB, Q6_K ~28GB, Q4 ~20GB — choose based on available RAM
+- Ollama model: Q4 (~20GB) is the default; Q6_K (~28GB) and Q8 (~37GB) are optional upgrades
 - nomic-embed-text defaults to 2048 context in Ollama; configure to 8192 in Open WebUI admin
