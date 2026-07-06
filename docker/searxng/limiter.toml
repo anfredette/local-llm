@@ -1,0 +1,3 @@
+[botdetection.ip_limit]
+# Disable rate limiting — this is a private instance
+link_token = false

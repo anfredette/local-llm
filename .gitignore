@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# PDF reference files (large, not source)
+*.pdf
+
+# Docker volumes (managed by Docker, not git)
+docker/searxng/uwsgi.ini
