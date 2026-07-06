@@ -1,8 +1,21 @@
-# Local LLM Stack — Installation Guide
+# Local LLM Stack
 
-A private, local AI stack for document summarization, email editing, Q&A with internet search, and a ChatGPT-like chat interface. Everything runs on your Mac — no cloud APIs, no data leaving your machine (except search queries).
+A private, local AI stack for document summarization, email editing, and Q&A with internet search. Provides a ChatGPT-like chat interface powered by open-weight models running entirely on your Mac — no cloud APIs, no data leaving your machine (except search queries).
 
-## Stack Overview
+## Table of Contents
+
+- [Architecture](#architecture)
+- [System Requirements](#system-requirements)
+- [Quick Start](#quick-start-automated)
+- [Manual Installation](#manual-installation-step-by-step)
+- [Post-Install Configuration](#post-install-configuration)
+- [Daily Usage](#daily-usage)
+- [Brave Search (Optional)](#brave-search-optional-alternative)
+- [Linux Notes](#linux-notes)
+- [Troubleshooting](#troubleshooting)
+- [Future Phases](#future-phases)
+
+## Architecture
 
 | Component | Role | Port |
 |---|---|---|
@@ -18,6 +31,8 @@ Open WebUI (Docker)
     ├──► Ollama (host) ── Qwen 3.6 + nomic-embed-text
     └──► SearXNG (Docker) ── Google, Bing, DuckDuckGo
 ```
+
+Ollama runs natively via Homebrew. Open WebUI and SearXNG run as Docker containers managed by a single `docker-compose.yml`. All LLM inference is local; only search queries leave the machine (via SearXNG to upstream search engines).
 
 ## System Requirements
 
@@ -392,6 +407,7 @@ The `docker-compose.yml` includes `extra_hosts: host.docker.internal:host-gatewa
 - Check memory: `./status.sh` or Activity Monitor → Memory tab
 - If you upgraded to Q6_K or Q8, drop back to Q4: select `qwen3.6:35b-a3b` in Open WebUI's model dropdown
 - All quantization variants can coexist on disk — only the selected model is loaded into memory
+- Reduce Docker Desktop memory: **Docker Desktop → Settings → Resources** — lower Memory to 4GB (default is often 8GB+). Open WebUI and SearXNG only need ~1-2GB.
 - Close memory-intensive apps when using the full stack
 - Ollama automatically unloads models after 5 minutes of inactivity
 
