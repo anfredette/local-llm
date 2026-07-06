@@ -228,20 +228,23 @@ These steps are done in the Open WebUI browser interface at `http://localhost:30
    - Embedding Model: **nomic-embed-text**
 4. Click **Save**
 
-### Verify Web Search
+### Configure Web Search
 
-Web search should be pre-configured via the Docker Compose environment variables. To verify:
+Web search must be enabled manually in the admin UI — the Docker Compose environment variables alone are not sufficient.
 
 1. **Admin Panel → Settings → Web Search**
-2. Confirm:
-   - Enable Web Search: **ON**
-   - Search Engine: **searxng**
-   - Query URL: `http://searxng:8080/search?q=<query>`
-3. Start a new chat
-4. Click the **+** or integrations button next to the message input
-5. Toggle **Web Search ON** for this session
-6. Ask a question requiring current info: *"What is the latest version of Python?"*
-7. You should see a web search indicator, and the response should include current information
+2. Set the following:
+   - **Web Search**: **ON**
+   - **Web Search Engine**: **searxng** (select from dropdown)
+   - **SearXNG Query URL**: `http://searxng:8080/search?q=<query>`
+   - **Search Result Count**: `5`
+   - **Concurrent Requests**: `1`
+3. Click **Save**
+4. Start a new chat
+5. Click the **+** button next to the message input
+6. Toggle **Web Search ON** for this session
+7. Ask a question requiring current info: *"What is the latest version of Python?"*
+8. You should see a web search indicator, and the response should include current information
 
 ### Create Model Presets (Optional)
 
